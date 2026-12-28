@@ -6,7 +6,7 @@
   const dinero = n => '$' + n.toLocaleString('en-US');
   const esPers = () => s.categoria === 'personalizado';
   const total = () => s.categoria === 'cupcake' ? C.docena * s.docenas : s.tamano?.precio || 0;
-  const cotizacion = () => C.personalizado.desde ? `Desde ${dinero(C.personalizado.desde)}` : 'A cotizar';
+  const cotizacion = () => C.personalizado.desde ? `Desde ${dinero(C.personalizado.desde)}` : 'A convenir';
   const iso = d => new Date(d - d.getTimezoneOffset() * 6e4).toISOString().slice(0, 10);
   const minFecha = () => { const d = new Date(); d.setDate(d.getDate() + C.diasAntelacion); return iso(d); };
   const nombreDe = (lista, id) => lista.find(x => x.id === id)?.nombre;
@@ -64,7 +64,7 @@
         if (s.forma !== f.id) Object.assign(s, { forma: f.id, tamano: null });
       }, 'grande')) },
     tamano: { t: 'Elige el tamaño', falta: () => !s.tamano && 'Toca un tamaño', ver: c =>
-      C.tamanos[s.forma].forEach(t => opcion(c, `${t.nombre}<small>${dinero(t.precio)}</small>`, s.tamano === t, () => s.tamano = t, 'ancho fila')) },
+      C.tamanos[s.forma].forEach(t => opcion(c, t.nombre, s.tamano === t, () => s.tamano = t, 'ancho')) },
     cantidad: { t: '¿Cuántas docenas?', ver: c => {
       const caja = el('div', 'contador ancho');
       [['−', -1, 'Quitar una docena'], [null], ['+', 1, 'Añadir una docena']].forEach(([signo, d, nombre]) => {
@@ -104,7 +104,7 @@
         li.append(b); ul.append(li);
       });
       if (s.tipo === 'Tengo una foto' && esPers()) c.append(el('p', 'ancho aviso', '📷 No olvides adjuntar tu foto en el chat.'));
-      c.append(ul, el('p', 'ancho nota', 'Toca una línea para cambiarla. ' + (esPers() ? 'El precio de tu diseño te lo confirmamos al responderte.' : 'Precio base: adornos y cambios especiales te los confirmamos al responderte.')));
+      c.append(ul, el('p', 'ancho nota', 'Toca una línea para cambiarla. Es una referencia: los detalles y el precio final los acordamos contigo.'));
     } }
   };
   const RUTAS = {
@@ -131,7 +131,7 @@
       ['Relleno', s.relleno.nombre, 'relleno'],
       ['Idea', s.idea.trim(), 'idea'],
       ...entrega,
-      ['Precio', cotizacion()]
+      ['Precio aproximado', cotizacion()]
     ];
     const cup = s.categoria === 'cupcake';
     const toques = C.toques[s.categoria].filter(a => s.toques.includes(a.id)).map(a => a.nombre).join(', ');
@@ -145,7 +145,7 @@
       toques && ['Toques', toques, 'decoracion'],
       !cup && s.texto && ['Mensaje', s.texto, 'decoracion'],
       ...entrega,
-      ['Precio base', dinero(total())]
+      ['Precio aproximado', dinero(total())]
     ].filter(Boolean);
   }
 
@@ -178,8 +178,6 @@
   // ---------- Navegación ----------
   function dibujar() {
     window.dibujarPedido($('torta'), s);
-    $('precio').textContent = esPers() ? cotizacion() : total() && s.categoria ? dinero(total()) : '';
-    $('precio').hidden = !$('precio').textContent;
   }
   const rebote = () => { const t = $('torta'); t.classList.remove('rebota'); void t.getBoundingClientRect(); t.classList.add('rebota'); };
   function pintar(nuevo = true) {

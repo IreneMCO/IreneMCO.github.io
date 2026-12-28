@@ -24,7 +24,7 @@ window.PM = {
       { nombre: 'Fiesta · 50×30 cm', precio: 18950, ancho: 264 }
     ]
   },
-  // Pedidos personalizados. desde: pon el precio mínimo cuando la clienta lo confirme (null = "a cotizar").
+  // Pedidos personalizados. desde: pon el precio mínimo cuando la clienta lo confirme (null = "A convenir").
   personalizado: {
     desde: null,
     ocasiones: ['Cumpleaños', 'Boda', 'Baby shower', 'Otra'],
