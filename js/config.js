@@ -3,7 +3,6 @@ window.PM = {
   whatsapp: '5359237127',
   sms: '+5359237127',
   messenger: '1275128155693353', // ID de la página de Facebook para m.me
-  diasAntelacion: 3,
   categorias: [
     { id: 'pastel', nombre: 'Pasteles', detalle: 'Redondos o cuadrados' },
     { id: 'cupcake', nombre: 'Cupcakes', detalle: 'Por docena' },
@@ -43,7 +42,15 @@ window.PM = {
     { nombre: 'Blanco', color: '#fffaf6' },
     { nombre: 'Rosa', color: '#ffa9d9' },
     { nombre: 'Celeste', color: '#9fd8ec' },
-    { nombre: 'Rojo', color: '#c4213f' }
+    { nombre: 'Rojo', color: '#c4213f' },
+    { nombre: 'Fucsia', color: '#e8368f' },
+    { nombre: 'Lila', color: '#c9a7ee' },
+    { nombre: 'Azul', color: '#3f7fd6' },
+    { nombre: 'Menta', color: '#a8e6c1' },
+    { nombre: 'Amarillo', color: '#ffe27a' },
+    { nombre: 'Naranja', color: '#ff9a3d' },
+    { nombre: 'Melocotón', color: '#ffc4a3' },
+    { nombre: 'Chocolate', color: '#7a4a2e' }
   ],
   bordes: [
     { id: 'rosetas', nombre: 'Rosetas' },

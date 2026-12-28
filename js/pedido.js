@@ -1,14 +1,12 @@
 (() => {
   const C = window.PM, $ = id => document.getElementById(id);
-  const s = { categoria: '', forma: '', tamano: null, docenas: 1, relleno: null, color: C.colores[0], borde: '', toques: [], texto: '', ocasion: '', tipo: '', medida: '', idea: '', fecha: '', entrega: '', nombre: '' };
+  const s = { categoria: '', forma: '', tamano: null, docenas: 1, relleno: null, color: C.colores[0], borde: '', toques: [], texto: '', ocasion: '', tipo: '', medida: '', idea: '', entrega: '', nombre: '' };
   let actual = 'categoria', volverAlResumen = false;
 
   const dinero = n => '$' + n.toLocaleString('en-US');
   const esPers = () => s.categoria === 'personalizado';
   const total = () => s.categoria === 'cupcake' ? C.docena * s.docenas : s.tamano?.precio || 0;
   const cotizacion = () => C.personalizado.desde ? `Desde ${dinero(C.personalizado.desde)}` : 'A convenir';
-  const iso = d => new Date(d - d.getTimezoneOffset() * 6e4).toISOString().slice(0, 10);
-  const minFecha = () => { const d = new Date(); d.setDate(d.getDate() + C.diasAntelacion); return iso(d); };
   const nombreDe = (lista, id) => lista.find(x => x.id === id)?.nombre;
 
   // ---------- Controles ----------
@@ -77,7 +75,7 @@
     relleno: { t: 'Elige el relleno', falta: () => !s.relleno && 'Toca un relleno', ver: c =>
       C.rellenos.forEach(r => opcion(c, muestra(r.color) + r.nombre, s.relleno === r, () => s.relleno = r)) },
     color: { t: 'Color del merengue', ver: c =>
-      C.colores.forEach(k => opcion(c, muestra(k.color) + k.nombre, s.color === k, () => s.color = k)) },
+      C.colores.forEach(k => opcion(c, muestra(k.color) + k.nombre, s.color === k, () => s.color = k, 'tono')) },
     decoracion: { t: 'Decóralo a tu gusto', falta: () => s.categoria === 'pastel' && !s.borde && 'Elige un borde', ver: c => {
       if (s.categoria === 'pastel') {
         subtitulo(c, 'Borde');
@@ -88,9 +86,7 @@
         s.toques = s.toques.includes(a.id) ? s.toques.filter(x => x !== a.id) : [...s.toques, a.id], 'corto'));
       if (s.categoria === 'pastel') campo(c, 'Mensaje (opcional)', 'texto', { maxlength: 18, placeholder: 'Feliz cumple, Ana' });
     } },
-    entrega: { t: '¿Cuándo y dónde?', falta: () => (!s.fecha || s.fecha < minFecha()) && `Elige una fecha con ${C.diasAntelacion} días de antelación`
-        || !s.entrega && 'Elige recogida o domicilio' || !s.nombre.trim() && 'Escribe tu nombre', ver: c => {
-      campo(c, 'Fecha', 'fecha', { type: 'date', min: minFecha() });
+    entrega: { t: '¿Cómo lo recibes?', falta: () => !s.entrega && 'Elige recogida o domicilio' || !s.nombre.trim() && 'Escribe tu nombre', ver: c => {
       ['Recojo en Reparto Plaza', 'A domicilio (costo extra)'].forEach(e => opcion(c, e, s.entrega === e, () => s.entrega = e));
       campo(c, 'Tu nombre', 'nombre', { autocomplete: 'given-name', maxlength: 40 });
     } },
@@ -119,7 +115,6 @@
 
   function lineas() {
     const entrega = [
-      ['Fecha', s.fecha.split('-').reverse().join('/'), 'entrega'],
       ['Entrega', s.entrega, 'entrega'],
       ['Nombre', s.nombre.trim(), 'entrega']
     ];

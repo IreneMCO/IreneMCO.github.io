@@ -22,7 +22,9 @@
     <radialGradient id="sombra"><stop offset="0" stop-color="#47192b" stop-opacity=".38"/><stop offset="1" stop-color="#47192b" stop-opacity="0"/></radialGradient>
   </defs>`;
 
-  const acento = color => color === '#c4213f' ? '#fff3f6' : '#e0245e';
+  // Sobre colores oscuros, los detalles y el mensaje van en claro.
+  const esOscuro = c => [.299, .587, .114].reduce((s, p, i) => s + p * parseInt(c.slice(1 + 2 * i, 3 + 2 * i), 16), 0) < 140;
+  const acento = color => esOscuro(color) ? '#fff3f6' : '#e0245e';
 
   // ---------- Adornos ----------
   function roseta(x, y, c, k = 1) {
@@ -128,7 +130,7 @@
     if (!texto) return '';
     const t = texto.replace(/[&<>"]/g, ch => `&#${ch.charCodeAt(0)};`);
     const largo = texto.length * 9.5 > ancho ? `textLength="${ancho}" lengthAdjust="spacingAndGlyphs"` : '';
-    const oscuro = c === '#c4213f';
+    const oscuro = esOscuro(c);
     return `<text x="${x}" y="${y}" text-anchor="middle" font-family="Georgia,serif" font-style="italic" font-weight="700" font-size="18" ${largo}
       fill="${oscuro ? '#fff' : '#b3093f'}" stroke="${oscuro ? L : '#fff'}" stroke-width="3.5" paint-order="stroke">${t}</text>`;
   }
