@@ -11,6 +11,7 @@
 html{scroll-behavior:smooth;scroll-padding-top:76px}
 body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--crema);color:var(--texto);line-height:1.5}
 img,svg{display:block;max-width:100%}
+img{height:auto}
 a{color:inherit}
 h1,h2,h3{font-family:var(--titulo);color:var(--cacao);line-height:1.12}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;min-height:52px;padding:0 1.5rem;border-radius:99px;border:0;font:700 1rem/1 system-ui,sans-serif;text-decoration:none;cursor:pointer;transition:transform .15s,box-shadow .15s}
