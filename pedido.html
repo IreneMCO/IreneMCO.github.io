@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>Arma tu pedido · Petite Marie</title>
+  <meta name="theme-color" content="#ff84ce">
+  <link rel="icon" href="assets/img/icono.png">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/pedido.css">
+</head>
+<body>
+  <header>
+    <a class="cerrar" href="index.html" aria-label="Volver al inicio">✕</a>
+    <div class="progreso" aria-hidden="true"><i id="barra"></i></div>
+    <span id="paso"></span>
+  </header>
+  <main>
+    <div class="escena">
+      <svg id="torta" viewBox="0 0 320 256" role="img" aria-label="Vista previa de tu pedido"></svg>
+      <output id="precio" aria-live="polite"></output>
+    </div>
+    <div class="panel">
+      <h1 id="titulo" tabindex="-1">Arma tu pedido</h1>
+      <div id="opciones"></div>
+      <noscript><a class="btn btn-1" href="https://wa.me/5359237127">Pedir por WhatsApp</a></noscript>
+    </div>
+  </main>
+  <nav>
+    <button class="btn btn-2" id="atras">Atrás</button>
+    <button class="btn btn-1" id="sigue">Siguiente</button>
+  </nav>
+  <dialog id="envio" aria-labelledby="envio-t">
+    <h2 id="envio-t">¿Por dónde lo envías?</h2>
+    <a class="btn canal wa" id="por-wa">WhatsApp</a>
+    <a class="btn canal ms" id="por-ms" target="_blank" rel="noopener">Facebook Messenger</a>
+    <a class="btn canal sms" id="por-sms">Mensaje SMS</a>
+    <p class="aviso" id="estado" role="status">En Messenger, si el pedido no aparece escrito, mantén pulsado el cuadro de texto y elige "Pegar".</p>
+    <p class="aviso" id="aviso-foto" hidden>📷 El SMS no lleva tu foto: envíala por WhatsApp o Messenger.</p>
+    <button class="btn btn-2" id="copiar" type="button">Copiar pedido</button>
+    <button class="enlace" id="cancelar" type="button">Volver al resumen</button>
+  </dialog>
+  <script src="js/config.js"></script>
+  <script src="js/dibujo.js"></script>
+  <script src="js/pedido.js"></script>
+</body>
+</html>
