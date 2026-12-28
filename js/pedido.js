@@ -16,12 +16,13 @@
   function opcion(caja, html, activa, alTocar, clase = '') {
     const b = el('button', 'op ' + clase, html);
     b.type = 'button';
+    b.querySelectorAll('[data-color]').forEach(m => m.style.backgroundColor = m.dataset.color);
     b.setAttribute('aria-pressed', activa);
     // Tocar solo selecciona: se avanza únicamente con "Siguiente".
     b.onclick = () => { alTocar(); pintar(false); rebote(); };
     caja.append(b);
   }
-  const muestra = c => `<span class="muestra" style="background-color:${c}"></span>`;
+  const muestra = c => `<span class="muestra" data-color="${c}"></span>`;
   const icono = id => `<svg viewBox="0 0 48 40" class="icono" aria-hidden="true">${{
     pastel: '<path d="M8 18v14c0 8 32 8 32 0V18Z" fill="#ff84ce"/><ellipse cx="24" cy="18" rx="16" ry="7" fill="#ffccd8"/><path d="M24 5v9" /><circle cx="24" cy="5" r="2.5" fill="#ffb000"/>',
     cupcake: '<path d="M13 23l4 14h14l4-14Z" fill="#ff84ce"/><path d="M10 23c0-7 5-6 7-8 0-6 4-7 7-11 3 4 7 5 7 11 2 2 7 1 7 8Z" fill="#ffccd8"/>',
@@ -233,5 +234,5 @@
   history.replaceState({ paso: actual }, '');
   // La portada enlaza directo a una categoría con ?c=personalizado
   const directa = new URLSearchParams(location.search).get('c');
-  if (RUTAS[directa]) { elegirCategoria(directa); ir(ruta()[1]); } else pintar();
+  if (Object.hasOwn(RUTAS, directa || '')) { elegirCategoria(directa); ir(ruta()[1]); } else pintar();
 })();
