@@ -1,11 +1,14 @@
 (() => {
   const C = window.PM, $ = id => document.getElementById(id);
-  const s = { categoria: '', forma: '', tamano: null, docenas: 1, relleno: null, color: C.colores[0], borde: '', toques: [], texto: '', ocasion: '', tipo: '', medida: '', idea: '', entrega: '', nombre: '' };
+  const s = { categoria: '', forma: '', tamano: null, capas: 0, docenas: 1, relleno: null, color: C.colores[0], borde: '', toques: [], texto: '', ocasion: '', tipo: '', medida: '', idea: '', entrega: '', nombre: '' };
   let actual = 'categoria', volverAlResumen = false;
 
   const dinero = n => '$' + n.toLocaleString('en-US');
   const esPers = () => s.categoria === 'personalizado';
-  const total = () => s.categoria === 'cupcake' ? C.docena * s.docenas : s.tamano?.precio || 0;
+  const esChoco = () => s.tamano?.especial === 'chocolate';
+  // Estimado base, sin agregados.
+  const total = () => s.categoria === 'cupcake' ? C.docena * s.docenas : s.tamano.precio || s.tamano.precios[s.relleno.base][s.capas - 1];
+  const SIN_AGREGADOS = 'Precio base sin agregados: los agregados se cobran aparte.';
   const cotizacion = () => C.personalizado.desde ? `Desde ${dinero(C.personalizado.desde)}` : 'A convenir';
   const nombreDe = (lista, id) => lista.find(x => x.id === id)?.nombre;
 
@@ -59,10 +62,10 @@
     } },
     forma: { t: '¿Redondo o cuadrado?', falta: () => !s.forma && 'Elige una forma', ver: c =>
       C.formas.forEach(f => opcion(c, `${icono(f.id)}${f.nombre}<small>${f.detalle}</small>`, s.forma === f.id, () => {
-        if (s.forma !== f.id) Object.assign(s, { forma: f.id, tamano: null });
+        if (s.forma !== f.id) { if (esChoco()) Object.assign(s, { relleno: null, color: C.colores[0] }); Object.assign(s, { forma: f.id, tamano: null }); }
       }, 'grande')) },
     tamano: { t: 'Elige el tamaño', falta: () => !s.tamano && 'Toca un tamaño', ver: c =>
-      C.tamanos[s.forma].forEach(t => opcion(c, t.nombre, s.tamano === t, () => s.tamano = t, 'ancho')) },
+      C.tamanos[s.forma].forEach(t => opcion(c, t.nombre, s.tamano === t, () => elegirTamano(t), 'ancho')) },
     cantidad: { t: '¿Cuántas docenas?', ver: c => {
       const caja = el('div', 'contador ancho');
       [['−', -1, 'Quitar una docena'], [null], ['+', 1, 'Añadir una docena']].forEach(([signo, d, nombre]) => {
@@ -74,14 +77,19 @@
     } },
     relleno: { t: 'Elige el relleno', falta: () => !s.relleno && 'Toca un relleno', ver: c =>
       C.rellenos.forEach(r => opcion(c, muestra(r.color) + r.nombre, s.relleno === r, () => s.relleno = r)) },
+    capas: { t: '¿Cuántas capas de relleno?', falta: () => !s.capas && 'Elige 1 o 2 capas', ver: c =>
+      [1, 2].forEach(n => opcion(c, `${n} ${n > 1 ? 'capas' : 'capa'}`, s.capas === n, () => s.capas = n, 'grande')) },
     color: { t: 'Color del merengue', ver: c =>
-      C.colores.forEach(k => opcion(c, muestra(k.color) + k.nombre, s.color === k, () => s.color = k, 'tono')) },
+      {
+      C.colores.forEach(k => opcion(c, muestra(k.color) + k.nombre, s.color === k, () => s.color = k, 'tono'));
+      c.append(el('p', 'ancho nota', 'Rojo, negro y azul marino son color intenso: se cobran aparte.'));
+    } },
     decoracion: { t: 'Decóralo a tu gusto', falta: () => s.categoria === 'pastel' && !s.borde && 'Elige un borde', ver: c => {
       if (s.categoria === 'pastel') {
         subtitulo(c, 'Borde');
         C.bordes.forEach(b => opcion(c, b.nombre, s.borde === b.id, () => s.borde = b.id, 'corto'));
       }
-      subtitulo(c, 'Toques extra (los que quieras)');
+      subtitulo(c, 'Agregados (los que quieras)');
       C.toques[s.categoria].forEach(a => opcion(c, a.nombre, s.toques.includes(a.id), () =>
         s.toques = s.toques.includes(a.id) ? s.toques.filter(x => x !== a.id) : [...s.toques, a.id], 'corto'));
       if (s.categoria === 'pastel') campo(c, 'Mensaje (opcional)', 'texto', { maxlength: 18, placeholder: 'Feliz cumple, Ana' });
@@ -100,17 +108,24 @@
         li.append(b); ul.append(li);
       });
       if (s.tipo === 'Tengo una foto' && esPers()) c.append(el('p', 'ancho aviso', '📷 No olvides adjuntar tu foto en el chat.'));
-      c.append(ul, el('p', 'ancho nota', 'Toca una línea para cambiarla. Es una referencia: los detalles y el precio final los acordamos contigo.'));
+      c.append(ul, el('p', 'ancho nota', `Toca una línea para cambiarla. ${SIN_AGREGADOS} El precio final lo acordamos contigo.`));
     } }
   };
   const RUTAS = {
-    pastel: ['forma', 'tamano', 'relleno', 'color', 'decoracion'],
+    pastel: ['forma', 'tamano', 'relleno', 'capas', 'color', 'decoracion'],
     cupcake: ['cantidad', 'color', 'decoracion'],
-    personalizado: ['ocasion', 'tipo', 'medida', 'relleno', 'idea']
+    personalizado: ['ocasion', 'tipo', 'medida', 'relleno', 'capas', 'idea']
   };
-  const ruta = () => ['categoria', ...RUTAS[s.categoria || 'pastel'], 'entrega', 'resumen'];
+  // La chocolatosa es una receta fija: no se elige relleno, capas ni color.
+  const ruta = () => ['categoria', ...RUTAS[s.categoria || 'pastel'].filter(p => !(esChoco() && ['relleno', 'capas', 'color'].includes(p))), 'entrega', 'resumen'];
+  function elegirTamano(t) {
+    const antes = esChoco();
+    s.tamano = t;
+    if (esChoco()) Object.assign(s, { relleno: C.chocolate, capas: 0, color: C.colores.find(k => k.nombre === 'Chocolate') });
+    else if (antes) Object.assign(s, { relleno: null, color: C.colores[0] });
+  }
   function elegirCategoria(id) {
-    if (s.categoria !== id) Object.assign(s, { categoria: id, forma: '', tamano: null, relleno: null, borde: '', toques: [], texto: '', ocasion: '', tipo: '', medida: '', idea: '' });
+    if (s.categoria !== id) Object.assign(s, { categoria: id, forma: '', tamano: null, capas: 0, relleno: null, color: C.colores[0], borde: '', toques: [], texto: '', ocasion: '', tipo: '', medida: '', idea: '' });
   }
 
   function lineas() {
@@ -124,6 +139,7 @@
       ['Diseño', s.tipo, 'tipo'],
       ['Tamaño', s.medida, 'medida'],
       ['Relleno', s.relleno.nombre, 'relleno'],
+      ['Capas', s.capas, 'capas'],
       ['Idea', s.idea.trim(), 'idea'],
       ...entrega,
       ['Precio aproximado', cotizacion()]
@@ -134,13 +150,14 @@
       ['Producto', cup ? 'Cupcakes' : 'Pastel', 'categoria'],
       !cup && ['Forma', nombreDe(C.formas, s.forma), 'forma'],
       cup ? ['Cantidad', `${s.docenas} ${s.docenas > 1 ? 'docenas' : 'docena'}`, 'cantidad'] : ['Tamaño', s.tamano.nombre, 'tamano'],
-      !cup && ['Relleno', s.relleno.nombre, 'relleno'],
-      ['Merengue', s.color.nombre, 'color'],
+      !cup && !esChoco() && ['Relleno', s.relleno.nombre, 'relleno'],
+      !cup && !esChoco() && ['Capas', s.capas, 'capas'],
+      !esChoco() && ['Merengue', s.color.nombre, 'color'],
       !cup && ['Borde', nombreDe(C.bordes, s.borde), 'decoracion'],
-      toques && ['Toques', toques, 'decoracion'],
+      toques && ['Agregados', toques, 'decoracion'],
       !cup && s.texto && ['Mensaje', s.texto, 'decoracion'],
       ...entrega,
-      ['Precio aproximado', dinero(total())]
+      ['Precio base aproximado', dinero(total())]
     ].filter(Boolean);
   }
 
@@ -150,7 +167,7 @@
   const paraSms = t => t.replace(/[áíóú]/gi, l => l.normalize('NFD')[0]).replace(/×/g, 'x').replace(/·/g, '-');
   function elegirCanal() {
     const conFoto = esPers() && s.tipo === 'Tengo una foto';
-    const base = ['¡Hola Petite Marie! Quiero hacer un pedido:', ...lineas().map(([k, v]) => `${k}: ${v}`)].join('\n');
+    const base = ['¡Hola Petite Marie! Quiero hacer un pedido:', ...lineas().map(([k, v]) => `${k}: ${v}`), SIN_AGREGADOS].join('\n');
     mensaje = conFoto ? base + '\nAhora te envío mi foto de referencia.' : base;
     $('por-wa').href = `https://wa.me/${C.whatsapp}?text=${encodeURIComponent(mensaje)}`;
     $('por-ms').href = `https://m.me/${C.messenger}?text=${encodeURIComponent(mensaje)}`;
