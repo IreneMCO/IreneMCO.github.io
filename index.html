@@ -24,8 +24,8 @@
   <meta name="theme-color" content="#ff84ce">
   <link rel="icon" href="assets/img/icono.png">
   <link rel="apple-touch-icon" href="assets/img/icono.png">
-  <link rel="stylesheet" href="css/base.css?v=5">
-  <link rel="stylesheet" href="css/inicio.css?v=5">
+  <link rel="stylesheet" href="css/base.css?v=11">
+  <link rel="stylesheet" href="css/inicio.css?v=11">
 </head>
 <body>
   <header>
@@ -50,14 +50,14 @@
       </div>
       <div class="foto-hero">
         <img src="assets/img/foto-01.webp" alt="Torta blanca con picos rojos de merengue y chispas de colores" fetchpriority="high" width="1100" height="797" decoding="async">
-        <span class="sello">Desde $1,200</span>
+        <span class="sello">Desde $1.200</span>
       </div>
     </section>
 
     <section id="especialidades">
       <h2>Lo que horneamos</h2>
       <div class="rejilla">
-        <article class="tarjeta"><img class="ico" src="assets/img/torta-celeste.webp" alt="Torta con merengue celeste y perlas" loading="lazy" width="900" height="898" decoding="async"><h3>Tortas</h3><p>Toffee, pastelera o chocolate, en 1 o 2 capas</p></article>
+        <article class="tarjeta"><img class="ico" src="assets/img/torta-celeste.webp" alt="Torta con merengue celeste y perlas" loading="lazy" width="900" height="898" decoding="async"><h3>Tortas</h3><p>Vainilla o chocolate, en 1 o 2 capas</p></article>
         <article class="tarjeta"><img class="ico" src="assets/img/cupcakes.webp" alt="Cupcakes recién horneados" loading="lazy" width="900" height="506" decoding="async"><h3>Cupcakes</h3><p>Por docena</p></article>
         <article class="tarjeta"><img class="ico" src="assets/img/muffins.webp" alt="Muffin artesanal en la mano" loading="lazy" width="619" height="1100" decoding="async"><h3>Muffins y postres</h3><p>Suaves y caseros</p></article>
       </div>
@@ -88,24 +88,54 @@
     </section>
 
     <section id="precios">
-      <h2>Precios base</h2>
-      <ul class="precios tarjeta">
-      <li><span>Mini · 12 cm</span><b>desde $1,680</b></li>
-      <li><span>Mediana · 18 cm</span><b>desde $3,200</b></li>
-      <li><span>Grande · 22 cm</span><b>desde $4,570</b></li>
-      <li><span>Chocolatosa · 18 cm</span><b>$3,970</b></li>
-      <li><span>Cuadrada · 25×30 cm</span><b>$9,620</b></li>
-      <li><span>Fiesta · 50×30 cm</span><b>$18,950</b></li>
-      <li><span>Cupcakes · docena</span><b>$1,200</b></li>
-      </ul>
-      <p class="nota">Con 1 capa de relleno y merengue.<br>2 capas y agregados se cobran aparte.<br>Domicilio con costo adicional.</p>
+      <h2>Precios</h2>
+      <div class="lista-precios">
+      <div class="precios tarjeta">
+      <table>
+        <caption>Vainilla · Toffee</caption>
+        <thead><tr><th scope="col">Tamaño</th><th scope="col">1 capa</th><th scope="col">2 capas</th></tr></thead>
+        <tbody>
+        <tr><th scope="row">12 cm<small>Rinde 6</small></th><td>$1.990</td><td>$2.300</td></tr>
+        <tr><th scope="row">18 cm</th><td>$3.640</td><td>$4.270</td></tr>
+        <tr><th scope="row">22 cm</th><td>$5.110</td><td>$6.070</td></tr>
+        <tr><th scope="row">24×30 cm<small>Media bandeja</small></th><td>$9.000</td><td>$10.800</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <div class="precios tarjeta">
+      <table>
+        <caption>Vainilla · Crema pastelera</caption>
+        <thead><tr><th scope="col">Tamaño</th><th scope="col">1 capa</th><th scope="col">2 capas</th></tr></thead>
+        <tbody>
+        <tr><th scope="row">12 cm<small>Rinde 6</small></th><td>$2.000</td><td>$2.330</td></tr>
+        <tr><th scope="row">18 cm</th><td>$3.680</td><td>$4.350</td></tr>
+        <tr><th scope="row">22 cm</th><td>$5.150</td><td>$6.150</td></tr>
+        <tr><th scope="row">24×30 cm<small>Media bandeja</small></th><td>$9.160</td><td>$11.000</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <div class="precios tarjeta">
+      <table>
+        <caption>Chocolate</caption>
+        <thead><tr><th scope="col">Tamaño</th><th scope="col">1 capa</th><th scope="col">2 capas</th></tr></thead>
+        <tbody>
+        <tr><th scope="row">12 cm<small>Rinde 6</small></th><td>$2.050</td><td>$2.320</td></tr>
+        <tr><th scope="row">18 cm</th><td>$3.700</td><td>$4.300</td></tr>
+        <tr><th scope="row">22 cm</th><td>$5.200</td><td>$6.100</td></tr>
+        <tr><th scope="row">24×30 cm<small>Media bandeja</small></th><td>$9.130</td><td>$10.800</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <div class="precios tarjeta"><p class="extra"><span>Cupcakes · docena</span><b>$1.200</b></p></div>
+      </div>
+      <p class="nota"><b>Incluye:</b> merengue y perlas pequeñas.<br><b>Se cobra aparte:</b> perlas grandes, topper y otros adornos, colores rojo, negro y azul marino, y domicilio.<br>Encarga con 3 días de antelación.<br>¿2 pisos, ovalado u otro tamaño? Consúltanos.</p>
       <div class="acciones"><a class="btn btn-1" href="pedido.html">Armar mi pedido</a></div>
     </section>
 
     <section id="como">
       <h2>Así de fácil</h2>
       <ol class="rejilla pasos">
-        <li class="tarjeta"><h3>Ármala</h3><p>Tamaño, relleno, capas y adornos</p></li>
+        <li class="tarjeta"><h3>Ármala</h3><p>Sabor, tamaño, colores y adornos</p></li>
         <li class="tarjeta"><h3>Envíala</h3><p>WhatsApp, Messenger o SMS</p></li>
         <li class="tarjeta"><h3>Disfruta</h3><p>Recoge o recibe en casa</p></li>
       </ol>
@@ -132,6 +162,6 @@
     <p class="credito">Sitio web por <a href="https://flowmindstudio.com/" target="_blank" rel="noopener" hreflang="en">FlowMind Studio</a></p>
   </footer>
   <a class="btn btn-1 fija" href="pedido.html">🎂 Arma tu pedido</a>
-  <script src="js/inicio.js?v=5"></script>
+  <script src="js/inicio.js?v=11"></script>
 </body>
 </html>
