@@ -70,3 +70,6 @@ dialog h2{font-size:1.35rem;text-align:center}
 .op.categoria .icono{max-width:100%}
 #opciones:has(.tono){grid-template-columns:repeat(4,minmax(0,1fr));gap:.55rem}
 .op.tono{min-width:0;padding:.6rem .1rem;font-size:.78rem}
+#opciones:has(.corto):has(.tono){grid-template-columns:repeat(12,1fr)}
+#opciones:has(.corto)>.tono{grid-column:span 3}
+.btn:disabled{opacity:.5}
