@@ -4,44 +4,35 @@ window.PM = {
   sms: '+5359237127',
   messenger: '1275128155693353', // ID de la página de Facebook para m.me
   categorias: [
-    { id: 'pastel', nombre: 'Pasteles', detalle: 'Redondos o cuadrados' },
+    { id: 'pastel', nombre: 'Pasteles', detalle: 'Vainilla o chocolate' },
     { id: 'cupcake', nombre: 'Cupcakes', detalle: 'Por docena' },
     { id: 'personalizado', nombre: 'Diseño personalizado', detalle: 'Dibujos y temáticas' }
   ],
-  formas: [
-    { id: 'redonda', nombre: 'Redondo', detalle: '12, 18 o 22 cm' },
-    { id: 'cuadrada', nombre: 'Cuadrado', detalle: '25×30 o 50×30 cm' }
+  sabores: [
+    { id: 'vainilla', nombre: 'Vainilla', detalle: 'Con merengue del color que quieras' },
+    { id: 'chocolate', nombre: 'Chocolate', detalle: 'Panetela, relleno y merengue' }
   ],
-  tamanos: {
-    // precios: [1 capa, 2 capas] según relleno (documentacion/, sin agregados)
-    redonda: [
-      { nombre: 'Mini · 12 cm', ancho: 140, precios: { toffee: [1680, 1930], pastelera: [1710, 1990] } },
-      { nombre: 'Mediano · 18 cm', ancho: 180, precios: { toffee: [3200, 3730], pastelera: [3260, 3860] } },
-      { nombre: 'Grande · 22 cm', ancho: 216, precios: { toffee: [4570, 5340], pastelera: [4660, 5530] } },
-      { nombre: 'Torta chocolatosa · 18 cm', ancho: 180, especial: 'chocolate', precio: 3970 }
-    ],
-    cuadrada: [
-      { nombre: '25×30 cm', precio: 9620, ancho: 200 },
-      { nombre: 'Fiesta · 50×30 cm', precio: 18950, ancho: 264 }
-    ]
-  },
+  // Precios base: [1 capa, 2 capas]. porciones: solo las que confirmó la clienta.
+  tamanos: [
+    { nombre: '12 cm', ancho: 140, porciones: '6', toffee: [1990, 2300], pastelera: [2000, 2330], chocolate: [2050, 2320] },
+    { nombre: '18 cm', ancho: 180, toffee: [3640, 4270], pastelera: [3680, 4350], chocolate: [3700, 4300] },
+    { nombre: '22 cm', ancho: 216, toffee: [5110, 6070], pastelera: [5150, 6150], chocolate: [5200, 6100] },
+    { nombre: '24×30 cm (media bandeja)', ancho: 232, rectangular: true, toffee: [9000, 10800], pastelera: [9160, 11000], chocolate: [9130, 10800] }
+  ],
   // Pedidos personalizados. desde: pon el precio mínimo cuando la clienta lo confirme (null = "A convenir").
   personalizado: {
     desde: null,
     ocasiones: ['Cumpleaños', 'Boda', 'Baby shower', 'Otra'],
-    tipos: ['Personaje o dibujo', 'Temática', 'Tengo una foto'],
-    medidas: ['Redondo · 12 cm', 'Redondo · 18 cm', 'Redondo · 22 cm', 'Cuadrado · 25×30', 'Cuadrado · 50×30', 'No sé, aconséjenme']
+    tipos: ['Personaje o dibujo', 'Temática', 'Tengo una foto', 'Otro tamaño o forma'],
+    medidas: ['Redondo · 12 cm', 'Redondo · 18 cm', 'Redondo · 22 cm', '24×30 cm', '2 pisos', 'Ovalado', 'Otro (lo explico)', 'No sé, aconséjenme']
   },
   docena: 1200,
   maxDocenas: 10,
-  // base: con qué precio se estima cada relleno
   rellenos: [
-    { nombre: 'Crema pastelera', color: '#f8df8b', base: 'pastelera' },
-    { nombre: 'Toffee', color: '#c9813a', base: 'toffee' },
-    { nombre: 'Toffee y galleta', color: '#8d5a34', base: 'toffee' },
-    { nombre: 'Otro (lo consulto)', color: '#e9b9d3', base: 'pastelera' }
+    { id: 'toffee', nombre: 'Toffee', color: '#c9813a' },
+    { id: 'pastelera', nombre: 'Crema pastelera', color: '#f8df8b' }
   ],
-  chocolate: { nombre: 'Chocolate', color: '#6b3a22' },
+  chocolate: { id: 'chocolate', nombre: 'Chocolate', color: '#6b3a22' },
   colores: [
     { nombre: 'Blanco', color: '#fffaf6' },
     { nombre: 'Rosa', color: '#ffa9d9' },
@@ -66,7 +57,7 @@ window.PM = {
   ],
   toques: {
     pastel: [
-      { id: 'perlas', nombre: 'Perlas pequeñas' },
+      { id: 'perlas', nombre: 'Perlas pequeñas', incluido: true },
       { id: 'grandes', nombre: 'Perlas grandes' },
       { id: 'lazos', nombre: 'Lazos' },
       { id: 'topper', nombre: 'Topper' },

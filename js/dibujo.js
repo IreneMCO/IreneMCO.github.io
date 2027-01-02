@@ -63,17 +63,18 @@
   }
   const mariposa = (x, y, c) => [-1, 1].map(l => volumen(`M${x} ${y}C${x+l*8} ${y-17} ${x+l*22} ${y-11} ${x+l*14} ${y-1}C${x+l*19} ${y+8} ${x+l*7} ${y+11} ${x} ${y+2}Z`, c, 'url(#luz)')).join('')
     + path(`M${x} ${y-5}V${y+7}M${x} ${y-4}l-4-6M${x} ${y-4}l4-6`, 'none', linea(1.6));
-  const topper = (x, y) => path(`M${x-24} ${y}V${y-34}M${x+24} ${y}V${y-34}`, 'none', linea(2))
+  const topper = (x, y, dice) => path(`M${x-24} ${y}V${y-34}M${x+24} ${y}V${y-34}`, 'none', linea(2))
     + volumen(`M${x-36} ${y-56}H${x+36}L${x+30} ${y-45}L${x+36} ${y-34}H${x-36}L${x-30} ${y-45}Z`, '#f6d98a', 'url(#luz)')
-    + `<text x="${x}" y="${y-41}" text-anchor="middle" font-family="Georgia,serif" font-style="italic" font-weight="700" font-size="14" textLength="60" lengthAdjust="spacingAndGlyphs" fill="${L}">¡Felicidades!</text>`;
+    + `<text x="${x}" y="${y-41}" text-anchor="middle" font-family="Georgia,serif" font-style="italic" font-weight="700" font-size="14" ${(dice || '¡Felicidades!').length > 9 ? 'textLength="64" lengthAdjust="spacingAndGlyphs"' : ''} fill="${L}">${limpiar(dice || '¡Felicidades!')}</text>`;
+  const limpiar = t => t.replace(/[&<>"]/g, ch => `&#${ch.charCodeAt(0)};`);
   const BORDE = { rosetas: roseta, picos: pico, flores: flor };
 
   // Agregados sobre la cara superior; `p` son tres puntos repartidos.
   function agregados(s, c, p, centro) {
     let g = '';
-    if (s.toques.includes('topper')) g += topper(...centro);
-    if (s.toques.includes('flores')) p.forEach(([x, y]) => g += flor(x, y, '#ffd1ea', 1.1));
-    if (s.toques.includes('mariposas')) p.forEach(([x, y], n) => g += mariposa(x + (n - 1) * 14, y - 18, acento(c)));
+    if (s.toques.includes('topper')) g += topper(...centro, s.topper);
+    if (s.toques.includes('flores')) p.forEach(([x, y]) => g += flor(x, y, s.detalle.color, 1.1));
+    if (s.toques.includes('mariposas')) p.forEach(([x, y], n) => g += mariposa(x + (n - 1) * 14, y - 18, s.detalle.color));
     return g;
   }
 
@@ -101,17 +102,17 @@
     const n = Math.round(rx / 7);
     for (let k = 0; k <= n; k++) {
       const a = Math.PI - k*Math.PI/n;
-      g += concha(160 + rx*Math.cos(a), base + ry*Math.sin(a), c, k < n/2 ? 20 : -20 + 180, .95);
+      g += concha(160 + rx*Math.cos(a), base + ry*Math.sin(a), s.detalle.color, k < n/2 ? 20 : -20 + 180, .95);
     }
     const sobre = (t, f) => [160 + rx*f*Math.cos(t), top + ry*f*Math.sin(t)];
     if (s.toques.includes('chispas')) for (let k = 0; k < 34; k++) g += chispa(...sobre(k*2.4, Math.sqrt((k+.5)/34)*.68), k);
     const m = Math.round(s.tamano.ancho / 17);
     const aro = Array.from({ length: m }, (_, k) => sobre(k/m * 2*Math.PI + .2, .86)).sort((a, b) => a[1] - b[1]);
-    if (BORDE[s.borde]) aro.forEach(([x, y]) => g += BORDE[s.borde](x, y, s.borde === 'rosetas' ? c : acento(c)));
+    if (BORDE[s.borde]) aro.forEach(([x, y]) => g += BORDE[s.borde](x, y, s.detalle.color));
     if (s.toques.includes('perlas')) for (let k = 0; k < m; k++) g += perla(...sobre((k+.5)/m * 2*Math.PI + .2, s.borde && s.borde !== 'liso' ? .66 : .86));
     if (s.toques.includes('grandes')) for (let k = 0; k < 9; k++) g += perla(...sobre(k/9 * 2*Math.PI, .48), 6);
     g += agregados(s, c, [sobre(3.7, .55), sobre(1.57, .3), sobre(5.7, .55)], [160, top - 4]);
-    if (s.toques.includes('lazos')) [2.55, 1.57, .6].forEach(t => g += lazo(160 + rx*Math.cos(t), top + ry*Math.sin(t) + 8, acento(c)));
+    if (s.toques.includes('lazos')) [2.55, 1.57, .6].forEach(t => g += lazo(160 + rx*Math.cos(t), top + ry*Math.sin(t) + 8, s.detalle.color));
     return g + mensaje(s.texto, 160, top + ry + 46, c, s.tamano.ancho - 24);
   }
 
@@ -130,23 +131,23 @@
     const sobre = (u, v) => { const i = m*(1-v); return [x0 + i + (w - 2*i)*u, atras + (frente-atras)*v]; };
     g += path(`M${sobre(.14,.2)}L${sobre(.86,.2)}L${sobre(.88,.8)}L${sobre(.12,.8)}Z`, 'none', `stroke="${L}" stroke-opacity=".13" stroke-width="1.4"`);
     const n = Math.round(w / 17);
-    for (let k = 0; k <= n; k++) g += concha(x0 + k*w/n, frente + h, c, 0, .95);
+    for (let k = 0; k <= n; k++) g += concha(x0 + k*w/n, frente + h, s.detalle.color, 0, .95);
     if (s.toques.includes('chispas')) for (let k = 0; k < 44; k++) g += chispa(...sobre(.14 + .72*((k*.618) % 1), .18 + .64*((k*.366) % 1)), k);
     const nu = Math.round(w / 30), aro = [];
     for (let k = 0; k <= nu; k++) aro.push([.05 + .9*k/nu, .08], [.05 + .9*k/nu, .92]);
     [.36, .64].forEach(v => aro.push([.05, v], [.95, v]));
     const puntos = aro.map(([u, v]) => sobre(u, v)).sort((a, b) => a[1] - b[1]);
-    if (BORDE[s.borde]) puntos.forEach(([x, y]) => g += BORDE[s.borde](x, y, s.borde === 'rosetas' ? c : acento(c), .95));
+    if (BORDE[s.borde]) puntos.forEach(([x, y]) => g += BORDE[s.borde](x, y, s.detalle.color, .95));
     if (s.toques.includes('perlas')) for (let k = 0; k < nu; k++) g += perla(...sobre(.16 + .68*k/(nu-1), .24)) + perla(...sobre(.16 + .68*k/(nu-1), .76));
     if (s.toques.includes('grandes')) for (let k = 0; k < 6; k++) g += perla(...sobre(.2 + .12*k, .5), 6);
     g += agregados(s, c, [sobre(.22, .55), sobre(.5, .78), sobre(.78, .55)], sobre(.5, .35));
-    if (s.toques.includes('lazos')) [x0 + 16, x1 - 16].forEach(x => g += lazo(x, frente + 8, acento(c)));
+    if (s.toques.includes('lazos')) [x0 + 16, x1 - 16].forEach(x => g += lazo(x, frente + 8, s.detalle.color));
     return g + mensaje(s.texto, 160, (atras + frente)/2 + 5, c, w - 70);
   }
 
   function mensaje(texto, x, y, c, ancho) {
     if (!texto) return '';
-    const t = texto.replace(/[&<>"]/g, ch => `&#${ch.charCodeAt(0)};`);
+    const t = limpiar(texto);
     const largo = texto.length * 9.5 > ancho ? `textLength="${ancho}" lengthAdjust="spacingAndGlyphs"` : '';
     const oscuro = esOscuro(c);
     return `<text x="${x}" y="${y}" text-anchor="middle" font-family="Georgia,serif" font-style="italic" font-weight="700" font-size="18" ${largo}
@@ -253,12 +254,11 @@
       g += cupcake(s, c, 78, 138, .92) + cupcake(s, c, 242, 138, .92) + cupcake(s, c, 160, 168, 1.12);
     } else if (s.categoria === 'personalizado') {
       g += personalizado();
-      if (s.relleno) g += porcion(s.relleno.color, s.capas, s.tamano?.especial === 'chocolate');
+      if (s.relleno) g += porcion(s.relleno.color, s.capas, s.sabor === 'chocolate');
     } else {
-      const forma = s.forma || 'redonda';
-      const vista = { ...s, tamano: s.tamano || { ancho: forma === 'redonda' ? 180 : 220 } };
-      g += forma === 'redonda' ? redondo(vista, c) : cuadrado(vista, c);
-      if (s.relleno) g += porcion(s.relleno.color, s.capas, s.tamano?.especial === 'chocolate');
+      const vista = { ...s, tamano: s.tamano || { ancho: 180 } };
+      g += vista.tamano.rectangular ? cuadrado(vista, c) : redondo(vista, c);
+      if (s.relleno) g += porcion(s.relleno.color, s.capas, s.sabor === 'chocolate');
     }
     svg.innerHTML = g;
   };
